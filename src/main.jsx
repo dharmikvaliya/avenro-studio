@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './style.css'
 
 const email = 'jenishpadashala12@gmail.com'
-const whatsapp = 'https://wa.me/919327572579'
+const whatsappMessage = encodeURIComponent(
+  'Hi Jenu,\n\nI visited the Avenro Studio portfolio and would like to discuss a project.\n\nBusiness name: \nWhat I need: \nTimeline: '
+)
+const whatsapp = `https://wa.me/919327572579?text=${whatsappMessage}`
 const founder = 'https://www.instagram.com/jenu_patel786/'
 const projects = [
   { name: 'Brahmani Electric', category: 'Logo design', images: ['brahmani', 'brahmani-alt'], description: 'A bold B and a lightning bolt form the central mark. The second exploration adds a circular frame and brings the yellow accent forward.' },
@@ -100,7 +103,7 @@ function App() {
       <section id="contact" className="split contact">
         <div><h2>Let’s talk about<br />your project.</h2>
           <p>Share your business name, what you need, and your timeline.</p>
-          <div className="contact-links"><a className="button" href={whatsapp}>WhatsApp ↗</a><a href={`mailto:${email}`}>{email}</a></div>
+          <div className="contact-links"><a className="button" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href={`mailto:${email}`}>{email}</a></div>
         </div>
         <ContactForm />
       </section>
