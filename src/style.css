@@ -50,6 +50,16 @@ form label{display:grid;gap:6px}
 input,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #858b80;border-radius:0;background:white;color:inherit;font-size:1rem}
 form .button{justify-self:start}
 .footer{padding:16px 0;border-top:1px solid var(--line);font-size:.9rem}
+.footer-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-credit{color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.credit-link{position:relative;display:inline-flex;align-items:center;gap:3px;min-height:44px;color:#20221e;text-decoration:none;transition:color 250ms ease}
+.credit-link::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 250ms ease}
+.credit-name{font-weight:500;letter-spacing:.02em}
+.credit-arrow{transition:transform 250ms ease;flex-shrink:0}
+.credit-link:hover,.credit-link:focus-visible{color:var(--accent)}
+.credit-link:hover::after,.credit-link:focus-visible::after{transform:scaleX(1)}
+.credit-link:hover .credit-arrow,.credit-link:focus-visible .credit-arrow{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){.credit-link,.credit-link::after,.credit-arrow{transition:none}}
 dialog{width:calc(100% - 24px);max-width:860px;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);padding:0;color:inherit;background:#f7f6f2}
 dialog::backdrop{background:#20221ebb}
 .dialog-body{padding:clamp(16px,4vw,35px)}
@@ -67,6 +77,9 @@ dialog::backdrop{background:#20221ebb}
   .projects{gap:18px}
   .card-copy{padding:14px 16px}
   .split{gap:22px}
+  .footer{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:18px 0}
+  .footer-left{justify-content:center}
+  .footer-credit{justify-content:center}
 }
 @media(max-width:480px){
   .brand{font-size:28px}

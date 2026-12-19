@@ -108,7 +108,19 @@ function App() {
         <ContactForm />
       </section>
     </main>
-    <footer className="container footer"><span>Avenro Studio</span><a href="#top">Back to top ↑</a></footer>
+    <footer className="container footer">
+      <div className="footer-left"><span>Avenro Studio</span><a href="#top">Back to top ↑</a></div>
+      <span className="footer-credit">
+        Crafted by{' '}
+        <a className="credit-link" href="https://www.instagram.com/axtreva.tech/" target="_blank" rel="noopener noreferrer">
+          <span className="credit-name">AXTREVA</span>
+          <svg className="credit-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      </span>
+    </footer>
     <dialog ref={dialog} onClose={() => setProject(null)} onClick={event => { if (event.target === dialog.current) dialog.current.close() }} aria-labelledby="project-title">
       {project && <div className="dialog-body">
         <div className="dialog-top"><h2 id="project-title">{project.name}</h2><button type="button" onClick={() => dialog.current.close()}>Close</button></div>
